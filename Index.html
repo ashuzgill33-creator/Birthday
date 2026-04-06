@@ -1,0 +1,51 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Zubair!</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        body { font-family: 'Arial', sans-serif; background-color: #ffeef2; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; overflow: hidden; text-align: center; }
+        .container { position: relative; cursor: pointer; }
+        .gift-box { font-size: 100px; transition: transform 0.3s; }
+        .gift-box:hover { transform: scale(1.1); }
+        .letter { display: none; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); max-width: 80%; border: 2px solid #ff4d6d; animation: open 0.5s ease-in-out; }
+        @keyframes open { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        h1 { color: #ff4d6d; margin-bottom: 10px; }
+        p { color: #555; line-height: 1.6; font-size: 18px; }
+        .instruction { font-size: 14px; color: #ff8fa3; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="main-content" onclick="openGift()">
+    <div id="gift" class="gift-box">🎁</div>
+    <p id="hint" class="instruction">Zubair, click on the gift to open!</p>
+    
+    <div id="letter" class="letter">
+        <h1>Happy Birthday, Zubair! ❤️</h1>
+        <p>You are the most special person in my life. May Allah bless you with endless happiness, success, and a long beautiful life. I am so lucky to have you!</p>
+        <p style="font-weight: bold; color: #ff4d6d;">I Love You Always! 💍✨</p>
+    </div>
+</div>
+
+<script>
+    function openGift() {
+        document.getElementById('gift').style.display = 'none';
+        document.getElementById('hint').style.display = 'none';
+        document.getElementById('letter').style.display = 'block';
+        
+        // Confetti effect
+        var duration = 3 * 1000;
+        var end = Date.now() + duration;
+        (function frame() {
+            confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff4d6d', '#ff8fa3'] });
+            confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff4d6d', '#ff8fa3'] });
+            if (Date.now() < end) { requestAnimationFrame(frame); }
+        }());
+    }
+</script>
+
+</body>
+</html>
